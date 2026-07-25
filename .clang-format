@@ -1,0 +1,56 @@
+# Based on Google's C++ style guide.
+BasedOnStyle: Google
+
+# The column limit. A column limit of 0 means that there is no column limit.
+ColumnLimit: 100
+
+# The number of columns to use for indentation.
+IndentWidth: 2
+
+# Attach asterick (pointer) to variable name.
+PointerAlignment: Right
+
+# The style of bracing for control statements.
+BreakBeforeBraces: Allman
+#
+## If true, empty lines at the start of blocks are kept.
+#KeepEmptyLinesAtTheStartOfBlocks: false
+#
+## If true, consecutive namespace declarations will be on the same line.
+#AllowShortEnumsOnASingleLine: true
+#AllowShortFunctionsOnASingleLine: Empty
+#AllowShortIfStatementsOnASingleLine: WithoutElse
+#AllowShortLoopsOnASingleLine: false
+#
+## Control of individual brace wrapping cases. Only applies if BreakBeforeBraces is set to Custom.
+## BraceWrapping:
+##   AfterClass: true
+##   AfterControlStatement: true
+##   AfterEnum: true
+##   AfterFunction: true
+##   AfterNamespace: true
+##   AfterStruct: true
+##   AfterUnion: true
+##   BeforeCatch: true
+##   BeforeElse: true
+##   BeforeLambdaBody: true
+##   BeforeWhile: true
+##   IndentBraces: false
+#
+## The number of characters to use for indentation of constructor initializer lists.
+#ConstructorInitializerIndentWidth: 4
+#
+## The number of characters to use for indentation of inheritance lists.
+#InheritedConstructorInitializersStyle: SingleLine
+#
+## If true, always break after the template<...> of a template declaration.
+#AlwaysBreakAfterTemplateDeclarations: true
+#
+## If true, a function call's arguments will either be all on the same line or will have one line each.
+#BinPackArguments: true
+#
+## If true, a function declaration's or function definition's parameters will either all be on the same line or will have one line each.
+#BinPackParameters: true
+#
+## The language this format style is targeted at.
+#Language: Cpp
