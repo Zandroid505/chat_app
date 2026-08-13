@@ -2,7 +2,7 @@
 * Chat server for connecting two clients.
 */
 
-#include "chat_server.h"
+#include "chat_server.hpp"
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <iostream>
