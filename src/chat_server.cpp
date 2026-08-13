@@ -2,13 +2,15 @@
 * Chat server for connecting two clients.
 */
 
-#include "chat_server.hpp"
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <iostream>
 
+#include "chat_server.hpp"
+
 ChatServer::ChatServer()
 {
+  std::cout << "Constructing chat server.\n";
   numClients = 0;
   // Create socket.
   serverSocket = socket(AF_INET, SOCK_STREAM, 0);
