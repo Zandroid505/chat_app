@@ -8,6 +8,7 @@ if (CMAKE_GNU_COMPILER_FRONTEND_VARIANT)
   target_compile_options(MyApp PRIVATE -Wall -Werror)
 endif()
 
+# Client & Server source.
 add_subdirectory(src)
 
 target_sources(server

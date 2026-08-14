@@ -4,15 +4,17 @@
 
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <unistd.h>
 #include <iostream>
 
 #include "chat_server.hpp"
 
 ChatServer::ChatServer()
 {
-  std::cout << "Constructing chat server.\n";
   numClients = 0;
-  // Create socket.
+
+  std::cout << "Server: Constructing chat server.\n";
+
   serverSocket = socket(AF_INET, SOCK_STREAM, 0);
 
   if (serverSocket == -1)
@@ -27,9 +29,9 @@ ChatServer::ChatServer()
   serverAddress.sin_addr.s_addr = INADDR_ANY;
 
   // Binds socket.
-  int result = bind(serverSocket, (struct sockaddr*)&serverAddress, sizeof(serverAddress));
+  int bindResult = bind(serverSocket, (struct sockaddr*)&serverAddress, sizeof(serverAddress));
   
-  if (serverSocket == -1)
+  if (bindResult == -1)
   {
     std::cout << "Server: Error binding socket.\n";
   }
@@ -68,7 +70,7 @@ bool ChatServer::promptForClientName(int clientSocket)
     return false;
   }
 
-  // Recieve data.
+  // Recieve username.
   char buffer[21] = {0};
   numBytes = recv(clientSocket, buffer, sizeof(buffer), 0);
 
@@ -86,4 +88,6 @@ bool ChatServer::promptForClientName(int clientSocket)
 
 ChatServer::~ChatServer()
 {
+  std::cout << "Server: Server going down\n";
+  close(serverSocket);
 }
