@@ -76,6 +76,11 @@ bool ChatServer::promptForClientName(int clientSocket)
     std::cout << "Server: Error prompting client for name\n";
     return false;
   }
+  else if (numBytes == 0)
+  {
+    std::cout << "Server: Sent 0 bytes when expecting to send username prompt";
+    return false;
+  }
 
   // Recieve username.
   char buffer[21] = {0};
@@ -86,8 +91,15 @@ bool ChatServer::promptForClientName(int clientSocket)
     std::cout << "Server: Error receiving client name\n";
     return false;
   }
+  else if (numBytes == 0)
+  {
+    std::cout << "Server: Recieved 0 bytes from the client when expecting a username";
+    return false;
+  }
 
   clientsMap.insert({clientSocket, buffer});
+
+  std::cout << buffer << " has joined the chat";
 
   return true;
 }

@@ -14,6 +14,7 @@ class ChatClient
 
   bool connectToServer();
   std::string promptServerForUsername();
+  bool sendUsernameToServer(std::string username);
  private:
   int clientSocket;
   sockaddr_in serverAddress;

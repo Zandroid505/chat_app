@@ -65,3 +65,21 @@ std::string ChatClient::promptServerForUsername()
 
   return buffer;
 }
+
+bool ChatClient::sendUsernameToServer(std::string username)
+{
+  int numBytes = send(clientSocket, username.c_str(), sizeof(username), 0);
+
+  if (numBytes == -1)
+  {
+    std::cout << "Client: Error sending username to server.";
+    return false;
+  }
+  else if (numBytes == 0)
+  {
+    std::cout << "Client: Sent 0 bytes when expecting to send the username.";
+    return false;
+  }
+
+  return true;
+}

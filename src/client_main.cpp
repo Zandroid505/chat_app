@@ -21,5 +21,7 @@ int main()
   std::cout << serverMessage;
   std::cin >> username;
 
+  client->sendUsernameToServer(username);
+
   return 0;
 }
