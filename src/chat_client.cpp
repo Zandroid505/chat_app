@@ -29,13 +29,12 @@ ChatClient::ChatClient(std::string username)
 
   if (connectResult == -1)
   {
-    std::cout << "Client: Error binding socket.\n";
+    std::cout << "Client: Error connecting to socket.\n";
   }
 
-
   // Recieve username prompt.
-  //char buffer[21] = {0};
-  //numBytes = recv(clientSocket, buffer, sizeof(buffer), 0);
+  char buffer[21] = {0};
+  int numBytes = recv(clientSocket, buffer, sizeof(buffer), 0);
 }
 
 ChatClient::~ChatClient()

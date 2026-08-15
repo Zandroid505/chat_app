@@ -41,7 +41,7 @@ ChatServer::ChatServer()
 
   if (listenResult == -1)
   {
-    std::cout << "Server: Error listening to assigned socket";
+    std::cout << "Server: Error listening to assigned socket\n";
   }
 }
 
@@ -49,9 +49,9 @@ bool ChatServer::acceptClients()
 {
   int clientSocket = accept(serverSocket, nullptr, nullptr);
 
-  if (clientSocket != -1)
+  if (clientSocket == -1)
   {
-    std::cout << "Server: Error accepting client connection";
+    std::cout << "Server: Error accepting client connection\n";
     return false;
   }
 
@@ -66,7 +66,7 @@ bool ChatServer::promptForClientName(int clientSocket)
 
   if (numBytes == -1)
   {
-    std::cout << "Server: Error prompting client for name";
+    std::cout << "Server: Error prompting client for name\n";
     return false;
   }
 
@@ -76,7 +76,7 @@ bool ChatServer::promptForClientName(int clientSocket)
 
   if (numBytes == -1)
   {
-    std::cout << "Server: Error receiving client name";
+    std::cout << "Server: Error receiving client name\n";
     return false;
   }
 
