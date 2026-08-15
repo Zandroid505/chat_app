@@ -1,10 +1,12 @@
 /*
-* Chat server for connecting two clients.
-*/
+ * Chat server for connecting two clients.
+ */
 
-#include <sys/socket.h>
+
 #include <netinet/in.h>
+#include <sys/socket.h>
 #include <unistd.h>
+
 #include <iostream>
 
 #include "chat_server.hpp"
@@ -23,14 +25,13 @@ ChatServer::ChatServer()
   }
 
   // Specifies the IP address.
-  sockaddr_in serverAddress;
   serverAddress.sin_family = AF_INET;
   serverAddress.sin_port = htons(8080);
   serverAddress.sin_addr.s_addr = INADDR_ANY;
 
   // Binds socket.
-  int bindResult = bind(serverSocket, (struct sockaddr*)&serverAddress, sizeof(serverAddress));
-  
+  int bindResult = bind(serverSocket, (struct sockaddr *)&serverAddress, sizeof(serverAddress));
+
   if (bindResult == -1)
   {
     std::cout << "Server: Error binding socket.\n";
@@ -43,6 +44,12 @@ ChatServer::ChatServer()
   {
     std::cout << "Server: Error listening to assigned socket\n";
   }
+}
+
+ChatServer::~ChatServer()
+{
+  std::cout << "Server: Server going down\n";
+  close(serverSocket);
 }
 
 bool ChatServer::acceptClients()
@@ -83,11 +90,4 @@ bool ChatServer::promptForClientName(int clientSocket)
   clientsMap.insert({clientSocket, buffer});
 
   return true;
-}
-
-
-ChatServer::~ChatServer()
-{
-  std::cout << "Server: Server going down\n";
-  close(serverSocket);
 }

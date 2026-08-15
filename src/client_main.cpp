@@ -1,7 +1,25 @@
+#include <iostream>
+
 #include "chat_client.hpp"
 
 int main()
 {
-  ChatClient *client = new ChatClient("David251");
+  std::string serverMessage;
+  std::string username;
 
+  ChatClient *client = new ChatClient();
+
+  client->connectToServer();
+
+  serverMessage = client->promptServerForUsername();
+  
+  if (serverMessage.empty())
+  {
+    return -1;
+  }
+
+  std::cout << serverMessage;
+  std::cin >> username;
+
+  return 0;
 }

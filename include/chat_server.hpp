@@ -2,6 +2,8 @@
  * Chat server for connecting two clients.
  */
 
+#include <netinet/in.h>
+
 #include <string>
 #include <map>
 
@@ -31,6 +33,7 @@ class ChatServer
   bool promptForClientName(int clientSocket);
 
   int serverSocket;
+  sockaddr_in serverAddress;
   int numClients;
   std::string ipAddress;
   // Key: Client Socket, Value: Username.
