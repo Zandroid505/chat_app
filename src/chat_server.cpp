@@ -12,8 +12,6 @@
 
 ChatServer::ChatServer()
 {
-  numClients = 0;
-
   std::cout << "Server: Constructing chat server.\n";
 
   serverSocket = socket(AF_INET, SOCK_STREAM, 0);

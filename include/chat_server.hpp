@@ -34,8 +34,7 @@ class ChatServer
 
   int serverSocket;
   sockaddr_in serverAddress;
-  int numClients;
-  std::string ipAddress;
+
   // Key: Client Socket, Value: Username.
   std::map<int, std::string> clientsMap;
 
