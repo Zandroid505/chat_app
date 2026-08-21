@@ -2,14 +2,13 @@
  * Chat server for connecting two clients.
  */
 
+#include "chat_server.hpp"
 
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <unistd.h>
 
 #include <iostream>
-
-#include "chat_server.hpp"
 
 ChatServer::ChatServer()
 {
@@ -52,20 +51,25 @@ ChatServer::~ChatServer()
   close(serverSocket);
 }
 
-bool ChatServer::acceptClients()
+void ChatServer::acceptClients()
 {
   int clientSocket = accept(serverSocket, nullptr, nullptr);
 
   if (clientSocket == -1)
   {
     std::cout << "Server: Error accepting client connection\n";
-    return false;
   }
 
-  return promptForClientName(clientSocket);
+  std::string client = promptForClientName(clientSocket);
+
+  if (!client.empty())
+  {
+    clientsMap.insert({clientSocket, client});
+    std::cout << client << " has joined the chat";
+  }
 }
 
-bool ChatServer::promptForClientName(int clientSocket)
+std::string ChatServer::promptForClientName(int clientSocket)
 {
   // Get name from client.
   std::string namePrompt = "Enter Name (Max chars = 20): ";
@@ -74,12 +78,12 @@ bool ChatServer::promptForClientName(int clientSocket)
   if (numBytes == -1)
   {
     std::cout << "Server: Error prompting client for name\n";
-    return false;
+    return "";
   }
   else if (numBytes == 0)
   {
     std::cout << "Server: Sent 0 bytes when expecting to send username prompt";
-    return false;
+    return "";
   }
 
   // Recieve username.
@@ -89,17 +93,13 @@ bool ChatServer::promptForClientName(int clientSocket)
   if (numBytes == -1)
   {
     std::cout << "Server: Error receiving client name\n";
-    return false;
+    return "";
   }
   else if (numBytes == 0)
   {
     std::cout << "Server: Recieved 0 bytes from the client when expecting a username";
-    return false;
+    return "";
   }
 
-  clientsMap.insert({clientSocket, buffer});
-
-  std::cout << buffer << " has joined the chat";
-
-  return true;
+  return buffer;
 }

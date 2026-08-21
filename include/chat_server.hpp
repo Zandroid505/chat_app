@@ -17,7 +17,7 @@ class ChatServer
   ~ChatServer();
 
   ///@brief Accept new connections from clients.
-  bool acceptClients();
+  void acceptClients();
 
   ///@brief Accept messages from clients.
   bool acceptMessages();
@@ -30,7 +30,7 @@ class ChatServer
   bool sendClientMessage();
 
   ///@brief Send message to client asking for name to store.
-  bool promptForClientName(int clientSocket);
+  std::string promptForClientName(int clientSocket);
 
   int serverSocket;
   sockaddr_in serverAddress;
