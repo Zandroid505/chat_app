@@ -54,12 +54,12 @@ std::string ChatClient::promptServerForUsername()
 
   if (numBytes == -1)
   {
-    std::cout << "Client: Error receiving username prompt from server";
+    std::cout << "Client: Error receiving username prompt from server\n";
     return "";
   }
   else if (numBytes == 0)
   {
-    std::cout << "Client: Recieved 0 bytes from the server when expecting more";
+    std::cout << "Client: Recieved 0 bytes from the server when expecting more\n";
     return "";
   }
 
@@ -72,12 +72,12 @@ bool ChatClient::sendUsernameToServer(std::string username)
 
   if (numBytes == -1)
   {
-    std::cout << "Client: Error sending username to server.";
+    std::cout << "Client: Error sending username to server.\n";
     return false;
   }
   else if (numBytes == 0)
   {
-    std::cout << "Client: Sent 0 bytes when expecting to send the username.";
+    std::cout << "Client: Sent 0 bytes when expecting to send the username.\n";
     return false;
   }
 

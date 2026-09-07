@@ -4,6 +4,9 @@ int main()
 {
   ChatServer *server = new ChatServer();
 
-  server->acceptClients();
+  while (true)
+  {
+    server->acceptClients();
+  }
 
 }
